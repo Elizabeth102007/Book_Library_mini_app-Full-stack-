@@ -3,7 +3,7 @@ Here is a restructured, production-ready `README.md` that strictly separates sys
 ```markdown
 #  Library Management System 
 
-A full-stack web application for managing a library catalogue featuring a **FastAPI + SQLModel** REST API and a **vanilla HTML/CSS/JS** client interface.
+A full-stack web application for managing a library catalogue featuring a FastAPI + SQLModel REST API and a vanilla HTML/CSS/JS client interface.
 
 ---
 

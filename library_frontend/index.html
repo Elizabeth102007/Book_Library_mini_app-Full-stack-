@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Book Library</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+    <h1>Library Manager</h1>
+
+    <!-- SECTION 1: API Key Authentication -->
+    <div class="card">
+      <h3>Authentication</h3>
+      <div class="form-group">
+        <input type="password" id="api-key" placeholder="Enter API Key">
+      </div>
+    </div>
+
+    <!-- SECTION 2: Add / Edit Book Form -->
+    <div class="card">
+      <h3 id="form-title">Add a New Book</h3>
+      <!-- Hidden input to track if we are editing an existing book -->
+      <input type="hidden" id="book-id">
+
+      <div class="form-group"><input type="text" id="title" placeholder="Title" required></div>
+      <div class="form-group"><input type="text" id="author" placeholder="Author" required></div>
+      <div class="form-group"><input type="text" id="isbn" placeholder="ISBN (13 characters)" required></div>
+      <div class="form-group"><input type="text" id="genre" placeholder="Genre" required></div>
+      <div class="form-group"><input type="number" id="year" placeholder="Publication Year" required></div>
+      
+      <!-- Availability Selector -->
+      <div class="form-group">
+        <select id="available">
+          <option value="true">Available</option>
+          <option value="false">Not Available</option>
+        </select>
+      </div>
+      
+      <button id="submit-btn" onclick="handleFormSubmit()">Save Book</button>
+      <button id="cancel-btn" onclick="resetForm()" class="btn-secondary" style="display: none;">Cancel Edit</button>
+    </div>
+
+    <!-- SECTION 3: Filter & Search Controls -->
+    <div class="card">
+      <h3>Filter & Search Books</h3>
+      <div class="filter-grid">
+        <div class="form-group">
+          <input type="text" id="filter-author" placeholder="Filter by Author...">
+        </div>
+        <div class="form-group">
+          <input type="text" id="filter-genre" placeholder="Filter by Genre...">
+        </div>
+        <div class="form-group">
+          <select id="filter-available">
+            <option value="">All Status</option>
+            <option value="true">Available</option>
+            <option value="false">Not Available</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button onclick="loadBooks()">Apply Filters</button>
+        <button onclick="clearFilters()" class="btn-secondary">Clear Filters</button>
+      </div>
+    </div>
+
+    <!-- SECTION 4: Book List -->
+    <div class="card">
+      <h3>Book List</h3>
+      <div id="books-container"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

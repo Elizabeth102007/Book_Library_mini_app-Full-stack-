@@ -119,6 +119,8 @@ All requests require an `X-API-Key` HTTP header matching your configured `.env` 
 
 The frontend is a lightweight SPA (Single Page Application) built with zero external framework dependencies.
 
+PS: The frontend was generated with artificial intelligence
+
 ### 1. Launching the Interface
 
 1. Ensure the backend server is active at `http://127.0.0.1:8000`.

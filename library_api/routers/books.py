@@ -26,7 +26,7 @@ def is_isbn_taken(
     response_model=BookRead,
     status_code=status.HTTP_201_CREATED,
 )
-async def create_book(session: SessionDep, bookcreate: BookCreate):
+def create_book(session: SessionDep, bookcreate: BookCreate):
     if is_isbn_taken(session, bookcreate.isbn):
         raise HTTPException(
             status_code=status.HTTP_409_CONFLICT,
@@ -45,7 +45,7 @@ async def create_book(session: SessionDep, bookcreate: BookCreate):
     response_model=list[BookRead],
     status_code=status.HTTP_200_OK,
 )
-async def read_books(
+def read_books(
     session: SessionDep,
     genre: Optional[str] = None,
     available: Optional[bool] = None,
@@ -75,7 +75,7 @@ async def read_books(
     response_model=BookRead,
     status_code=status.HTTP_200_OK,
 )
-async def read_book(book_id: int, session: SessionDep):
+def read_book(book_id: int, session: SessionDep):
     book = session.get(Book, book_id)
     if not book:
         raise HTTPException(
@@ -89,7 +89,7 @@ async def read_book(book_id: int, session: SessionDep):
     response_model=BookRead,
     status_code=status.HTTP_200_OK,
 )
-async def update_book_put(
+def update_book_put(
     book_id: int, book_in: BookCreate, session: SessionDep
 ):
     db_book = session.get(Book, book_id)
@@ -118,7 +118,7 @@ async def update_book_put(
     response_model=BookRead,
     status_code=status.HTTP_200_OK,
 )
-async def update_book_patch(
+def update_book_patch(
     book_id: int,
     book_in: BookUpdate,
     session: SessionDep,
@@ -152,7 +152,7 @@ async def update_book_patch(
 
 
 @router.delete("/{book_id}", status_code=status.HTTP_204_NO_CONTENT)
-async def delete_book(book_id: int, session: SessionDep):
+def delete_book(book_id: int, session: SessionDep):
     book = session.get(Book, book_id)
     if not book:
         raise HTTPException(

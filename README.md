@@ -1,15 +1,12 @@
-Here is a restructured, production-ready `README.md` that strictly separates system installation, backend configuration, and frontend usage into clear, standalone sections.
 
-```markdown
 #  Library Management System 
 
 A full-stack web application for managing a library catalogue featuring a FastAPI + SQLModel REST API and a vanilla HTML/CSS/JS client interface.
 
----
 
 ##  Repository Structure
 
-```text
+
 .
 ├── library_api/          # Backend service directory
 │   ├── database.py       # Engine creation & session handling
@@ -21,7 +18,7 @@ A full-stack web application for managing a library catalogue featuring a FastAP
     ├── style.css         # Styling rules
     └── app.js            # Dynamic DOM logic & HTTP fetch handlers
 
-```
+
 
 ---
 
@@ -119,7 +116,7 @@ All requests require an `X-API-Key` HTTP header matching your configured `.env` 
 
 The frontend is a lightweight SPA (Single Page Application) built with zero external framework dependencies.
 
-PS: The frontend was generated with artificial intelligence
+
 
 ### 1. Launching the Interface
 
